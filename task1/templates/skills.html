@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Skills Page{% endblock %}
+
+{% block content %}
+<h1>Skills</h1>
+{% if skills %}
+    <ul>
+    {% for skill in skills %}
+        <p><strong>{{ skill }}:</strong></p>
+        {% if skills[skill] %}
+            <ul>
+            {% for item in skills[skill] %}
+                <li>{{ item }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No details available.</p>
+        {% endif %}
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No skills listed.</p>
+{% endif %}
+{% endblock %}

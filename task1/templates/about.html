@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}About Page{% endblock %}
+
+{% block content %}
+<h1>About Me</h1>
+{% if about %}
+    {% for key, value in about.items() %}
+        <p><strong>{{ key.capitalize() }}:</strong>
+        {% if value is iterable and value is not string and value is not mapping %}
+            <ul>
+                {% for item in value %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            {{ value }}
+        {% endif %}
+        </p>
+    {% endfor %}
+{% else %}
+    <p>No information available.</p>
+{% endif %}
+{% endblock %}
