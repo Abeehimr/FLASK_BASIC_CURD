@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Login - My Flask App{% endblock %}
+
+{% block content %}
+    <h1>Login</h1>
+    <form method="POST" action="/login">
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+{% endblock %}
